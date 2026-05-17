@@ -1,0 +1,234 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.game-container {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    max-width: 500px;
+    width: 100%;
+}
+
+h1 {
+    text-align: center;
+    color: #2d3436;
+    margin-bottom: 20px;
+    font-size: 2.5rem;
+}
+
+.score-board {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 20px;
+}
+
+.score-item {
+    background: #f8f9fa;
+    padding: 15px 30px;
+    border-radius: 12px;
+    text-align: center;
+    min-width: 120px;
+}
+
+.score-label {
+    display: block;
+    font-size: 0.9rem;
+    color: #636e72;
+    margin-bottom: 5px;
+}
+
+.score-value {
+    display: block;
+    font-size: 2rem;
+    font-weight: bold;
+    color: #2d3436;
+}
+
+.game-area {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+#gameCanvas {
+    display: block;
+    margin: 0 auto;
+    border-radius: 12px;
+    background: #2d3436;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.3);
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.overlay.hidden {
+    display: none;
+}
+
+#overlay-title {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+    color: #00cec9;
+}
+
+#overlay-message {
+    font-size: 1rem;
+    margin-bottom: 20px;
+    color: #dfe6e9;
+}
+
+#start-btn {
+    background: linear-gradient(135deg, #00b894 0%, #00cec9 100%);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+#start-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 30px rgba(0, 206, 201, 0.4);
+}
+
+.controls {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.controls p {
+    color: #636e72;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.control-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 60px);
+    grid-template-rows: repeat(2, 60px);
+    gap: 5px;
+    justify-content: center;
+}
+
+.ctrl-btn {
+    background: #f8f9fa;
+    border: 2px solid #dfe6e9;
+    border-radius: 12px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.ctrl-btn:hover {
+    background: #00cec9;
+    border-color: #00cec9;
+    transform: scale(1.1);
+}
+
+.ctrl-btn:nth-child(1) {
+    grid-column: 2;
+}
+
+.ctrl-btn:nth-child(2) {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.ctrl-btn:nth-child(3) {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+.ctrl-btn:nth-child(4) {
+    grid-column: 3;
+    grid-row: 2;
+}
+
+.instructions {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.instructions h3 {
+    color: #2d3436;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.instructions ul {
+    list-style: none;
+    color: #636e72;
+}
+
+.instructions li {
+    padding: 5px 0;
+    padding-left: 25px;
+    position: relative;
+}
+
+.instructions li::before {
+    content: "🎯";
+    position: absolute;
+    left: 0;
+}
+
+/* Animations */
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.eating {
+    animation: pulse 0.1s ease-in-out;
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+    .game-container {
+        padding: 20px;
+    }
+    
+    h1 {
+        font-size: 2rem;
+    }
+    
+    #gameCanvas {
+        width: 100%;
+        height: auto;
+    }
+    
+    .score-item {
+        padding: 10px 20px;
+        min-width: 100px;
+    }
+}
